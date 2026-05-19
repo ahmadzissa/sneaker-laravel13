@@ -1,0 +1,39 @@
+{
+    "name": "squareboat/sneaker",
+    "description": "An easy way to send emails with stack trace whenever an exception occurs on the server for Laravel Applications.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "exceptions", "email"],
+    "authors": [
+        {
+            "name": "Amit Gupta",
+            "email": "akaamitgupta@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.3",
+        "illuminate/support": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "illuminate/view": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "illuminate/config": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "illuminate/mail": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "illuminate/log": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "illuminate/queue": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "illuminate/console": "^8.0 | ^9.0 | ^10.0 | ^11.0 | ^13.0",
+        "symfony/error-handler": "~5.1 | ^6.0 | ^7.0 | ^8.0"
+    },
+    "require-dev": {
+    },
+    "autoload": {
+        "psr-4": {
+            "SquareBoat\\Sneaker\\": "src/"
+        }
+    },
+    "minimum-stability": "dev",
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SquareBoat\\Sneaker\\SneakerServiceProvider"
+            ]
+        }
+    }
+}
