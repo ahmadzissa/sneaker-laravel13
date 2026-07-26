@@ -22,6 +22,12 @@
         </style>
     </head>
     <body>
+@if(($occurrences ?? null) > 1)
+        <div class="extra-info" style="background-color:#fff6f6;border:1px solid #e0b4b4">
+            &#9888;&nbsp; This error has now happened <strong>{{ number_format($occurrences) }} times</strong> in the current window.
+            Sneaker is holding back the repeats &mdash; the next email about it arrives at the next milestone.
+        </div>
+@endif
         {!! $content !!}
         <div class="extra-info">
             Requested Url - {{ request()->url() }}

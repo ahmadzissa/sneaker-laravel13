@@ -1,1 +1,1 @@
-[Sneaker] | {{ get_class($exception) }} | Server - {{ request()->server('SERVER_NAME') }} | Environment - {{ config('app.env') }}
+[Sneaker] | {{ get_class($exception) }} | Server - {{ request()->server('SERVER_NAME') }} | Environment - {{ config('app.env') }}@if(($occurrences ?? null) > 1) | Occurrence #{{ number_format($occurrences) }}@endif

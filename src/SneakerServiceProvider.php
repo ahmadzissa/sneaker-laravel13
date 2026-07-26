@@ -3,6 +3,7 @@
 namespace SquareBoat\Sneaker;
 
 use Illuminate\Support\ServiceProvider;
+use SquareBoat\Sneaker\Commands\Forget;
 use SquareBoat\Sneaker\Commands\Sneak;
 
 class SneakerServiceProvider extends ServiceProvider
@@ -34,6 +35,7 @@ class SneakerServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 Sneak::class,
+                Forget::class,
             ]);
         }
     }
@@ -48,6 +50,8 @@ class SneakerServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(
             __DIR__.'/../config/sneaker.php', 'sneaker'
         );
+
+        $this->app->singleton(ErrorThrottle::class);
 
         $this->app->singleton('sneaker', function () {
             return $this->app->make(Sneaker::class);

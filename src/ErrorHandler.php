@@ -31,26 +31,28 @@ class ErrorHandler
      * Create a string for the given exception.
      *
      * @param  \Exception $exception
+     * @param  int|null $occurrences
      * @return string
      */
-    public function convertExceptionToString($exception): string
+    public function convertExceptionToString($exception, ?int $occurrences = null): string
     {
-        return $this->view->make('sneaker::email.subject', compact('exception'))->render();
+        return $this->view->make('sneaker::email.subject', compact('exception', 'occurrences'))->render();
     }
 
     /**
      * Create a html for the given exception.
      *
      * @param  \Exception  $exception
+     * @param  int|null $occurrences
      * @return string
      */
-    public function convertExceptionToHtml(\Throwable $exception): string
+    public function convertExceptionToHtml(\Throwable $exception, ?int $occurrences = null): string
     {
         $flat = $this->getFlattenedException($exception);
 
         $renderer = new HtmlErrorRenderer(true);
 
-        return $this->decorate($renderer->getBody($flat), $renderer->getStylesheet($flat), $flat);
+        return $this->decorate($renderer->getBody($flat), $renderer->getStylesheet($flat), $flat, $occurrences);
 
     }
 
@@ -74,13 +76,15 @@ class ErrorHandler
      *
      * @param  string  $content
      * @param  string  $css
+     * @param  mixed  $exception
+     * @param  int|null  $occurrences
      * @return string
      */
-    private function decorate(string $content, string $css, $exception): string
+    private function decorate(string $content, string $css, $exception, ?int $occurrences = null): string
     {
         $content = $this->removeTitle($content);
 
-        return $this->view->make('sneaker::email.body', compact('content', 'css', 'exception'))->render();
+        return $this->view->make('sneaker::email.body', compact('content', 'css', 'exception', 'occurrences'))->render();
     }
 
     /**
